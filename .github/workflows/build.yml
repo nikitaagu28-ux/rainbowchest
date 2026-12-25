@@ -1,0 +1,46 @@
+name: Build mod
+on: [push, workflow_dispatch]
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - uses: actions/checkout@v5
+
+      - run: |
+
+          for f in *.zip; do
+
+            if [ -f "$f" ]; then unzip -o "$f"; fi
+
+          done
+
+      - uses: actions/setup-java@v5
+
+        with:
+
+          distribution: temurin
+
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v5
+
+        with:
+
+          gradle-version: '8.8'
+
+      - run: gradle build --no-daemon
+
+      - uses: actions/upload-artifact@v6
+
+        with:
+
+          name: rainbowmod-jar
+
+          path: build/libs/*.jar
+
+
